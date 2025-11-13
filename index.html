@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una carta para ti 🖤</title>
+
+<!-- Fuentes estilo gótico -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English+SC&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        min-height: 100vh;
+        font-family: 'IM Fell English SC', serif;
+        color: #f4efe6;
+        overflow-x: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 40px 0;
+        background: #191517;
+        position: relative;
+    }
+
+    /* ⭐ FONDO FUSIONADO Y CENTRADO ⭐ */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+
+        background:
+            linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+            url('corazon.png') no-repeat center center;
+
+        background-size: contain;
+        background-position: center;
+        opacity: 0.90;
+        z-index: -3;
+
+        box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85);
+
+        animation: heartbeat 4.5s infinite ease-in-out;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); opacity: 0.90; }
+        50% { transform: scale(1.03); opacity: 0.94; }
+    }
+
+    /* Textura papel */
+    body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: url('https://www.transparenttextures.com/patterns/aged-paper.png');
+        opacity: 0.12;
+        z-index: -2;
+    }
+
+    /* Humo Burton */
+    .fog {
+        position: fixed;
+        top: -10%;
+        width: 200%;
+        height: 60%;
+        background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%);
+        animation: fogmove 12s infinite alternate ease-in-out;
+        filter: blur(45px);
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    @keyframes fogmove {
+        from { transform: translateX(-80px); opacity: 0.35; }
+        to   { transform: translateX(80px); opacity: 0.55; }
+    }
+
+    /* TARJETA */
+    .card {
+        background: rgba(0, 0, 0, 0.72);
+        width: 90%;
+        max-width: 700px;
+        padding: 55px 45px 75px;
+        border-radius: 14px;
+        border: 3px solid #d2bfa6;
+        box-shadow: 0 0 45px rgba(0,0,0,0.95), 0 0 25px rgba(255,0,0,0.2);
+        text-align: center;
+        line-height: 1.85;
+        font-size: 22px;
+        position: relative;
+        animation: fadeIn 1.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(25px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Esquinas */
+    .corner {
+        position: absolute;
+        width: 40px;
+        height: 40px;
+        border: 3px solid #d2bfa6;
+    }
+    .tl { top: 10px; left: 10px; border-right: none; border-bottom: none; }
+    .tr { top: 10px; right: 10px; border-left: none; border-bottom: none; }
+    .bl { bottom: 10px; left: 10px; border-right: none; border-top: none; }
+    .br { bottom: 10px; right: 10px; border-left: none; border-top: none; }
+
+    h1 {
+        font-family: 'UnifrakturMaguntia', cursive;
+        font-size: 68px;
+        color: #f1e5ce;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+        font-family: 'Cinzel Decorative', serif;
+        font-size: 18px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #e0cfb4;
+        margin-bottom: 30px;
+    }
+
+    p { font-size: 24px; margin-bottom: 24px; }
+
+    .signature {
+        margin-top: 40px;
+        font-family: 'UnifrakturMaguntia', cursive;
+        font-size: 36px;
+        color: #e8dbc7;
+    }
+
+    /* BOTÓN */
+    button {
+        background: #d2bfa6;
+        color: #1c1515;
+        padding: 12px 32px;
+        border-radius: 999px;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        font-family: 'Cinzel Decorative', serif;
+        box-shadow: 0 0 12px rgba(0,0,0,0.8);
+        transition: 0.25s;
+        margin-top: 25px;
+    }
+    button:hover {
+        transform: scale(1.05);
+        background: #eedbc2;
+    }
+
+    audio { display: none; }
+
+    /* CORAZONES */
+    .heart {
+        position: fixed;
+        bottom: 0;
+        font-size: 32px;
+        opacity: 0;
+        animation: floatUp 5s ease-in-out forwards;
+        pointer-events: none;
+        color: #ffb3b3;
+        text-shadow: 0 0 8px rgba(255,80,80,0.7);
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(0.7); opacity: 0; }
+        15%{ opacity: 1; }
+        100% { transform: translateY(-350px) scale(1.4); opacity: 0; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="fog"></div>
+
+<div class="card">
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <h1>Mujer bella</h1>
+    <h2>Tu loquito programando cartas para ti</h2>
+
+    <p>
+        Eres ese pensamiento que llega sin avisar,<br>
+        esa luz suave que atraviesa incluso mis días más densos.
+    </p>
+
+    <p>
+        Te quiero muchísimo… más de lo que mis manos pueden escribir,<br>
+        más de lo que mis palabras se atreven a decir,<br>
+        más de lo que mi pecho puede guardar sin temblar un poquito por ti.
+    </p>
+
+    <p>
+        Estás conmigo más de lo que imaginas,<br>
+        en mis recuerdos, en mis pensamientos,<br>
+        en cada detalle que me hace sonreír sin razón.
+    </p>
+
+    <p>
+        Y te extraño… te extraño tanto,<br>
+        que a veces imagino tus brazos rodeándome,<br>
+        tu risa llenando mis silencios,<br>
+        y tus colochos moviéndose como si también pensaran en mí.
+    </p>
+
+    <p>
+        Tú eres única,<br>
+        diferente,<br>
+        simplemente perfecta,<br>
+        y todo en ti tiene una magia que no se encuentra dos veces en este mundo.
+    </p>
+
+    <p class="signature">
+        Con cariño infinito,<br>
+        tu loquito que te adora mucho.
+    </p>
+
+    <button onclick="toggleSong()">▶ Reproducir</button>
+    <audio id="song" src="cancion.mp3"></audio>
+</div>
+
+<script>
+    const audio = document.getElementById("song");
+    let isPlaying = false;
+
+    function toggleSong() {
+        if (!isPlaying) {
+            audio.play().catch(err => console.log("Error al reproducir:", err));
+            isPlaying = true;
+            launchHearts();
+        } else {
+            audio.pause();
+            isPlaying = false;
+        }
+    }
+
+    audio.addEventListener("ended", () => { isPlaying = false; });
+
+    function launchHearts() {
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => { createHeart(); }, i * 200);
+        }
+    }
+
+    function createHeart() {
+        const h = document.createElement("div");
+        h.classList.add("heart");
+        h.textContent = "♥";
+        h.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }
+</script>
+
+</body>
+</html>
+
